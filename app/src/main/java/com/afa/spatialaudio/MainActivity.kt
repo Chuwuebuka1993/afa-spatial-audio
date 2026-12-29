@@ -47,6 +47,7 @@ class MainActivity:Activity(){
  private var activeTranslator:Translator?=null
  private var tts:TextToSpeech?=null
  private var ttsReady=false
+ private var lastTranslationTargetTag:String?=null
  private val gains=FloatArray(7)
  private val manualTouched=BooleanArray(7)
  private val genres=listOf("Worship","Praise","Gospel","Reggae","Igbo Highlife","Afrobeat","Afrobeats","Amapiano","Afro-fusion","Hip-hop","R&B","Acoustic","Choir","Spoken word","Classical","Custom / Flat")
@@ -97,6 +98,15 @@ class MainActivity:Activity(){
    textSize=12f;setTextColor(Color.rgb(160,185,210));setPadding(4,8,4,8)
   }
   interpreterCard.addView(translationStatus)
+  val invalidateLanguagePair=object:AdapterView.OnItemSelectedListener{
+   override fun onNothingSelected(parent:AdapterView<*>?){}
+   override fun onItemSelected(parent:AdapterView<*>?,view:View?,position:Int,id:Long){
+    activeTranslator?.close();activeTranslator=null;lastTranslationTargetTag=null
+    translationStatus.text="Language pair changed. Prepare the new pair before translating."
+   }
+  }
+  sourceLanguageSpinner.onItemSelectedListener=invalidateLanguagePair
+  targetLanguageSpinner.onItemSelectedListener=invalidateLanguagePair
   translationOutput=TextView(this).apply{
    text="Translation will appear here.";textSize=16f;setTextColor(Color.WHITE)
    setPadding(10,12,10,12);background=rounded(Color.rgb(11,20,35),12)
@@ -216,6 +226,7 @@ class MainActivity:Activity(){
   translator.translate(text)
    .addOnSuccessListener{result->
     translationOutput.text=result
+    lastTranslationTargetTag=selectedTargetLanguage().tag
     translationStatus.text="Translation complete. Verify technical terms, measurements and safety instructions with a qualified bilingual colleague."
    }
    .addOnFailureListener{error->translationStatus.text="Translation failed: "+(error.localizedMessage ?: "prepare the language pair again")}
@@ -224,7 +235,7 @@ class MainActivity:Activity(){
   val text=translationOutput.text.toString()
   if(text.isBlank()||text=="Translation will appear here."){translationStatus.text="Translate a message before using speech.";return}
   if(!ttsReady){translationStatus.text="Text-to-speech is not ready on this phone yet.";return}
-  val locale=Locale.forLanguageTag(selectedTargetLanguage().tag)
+  val locale=Locale.forLanguageTag(lastTranslationTargetTag ?: selectedTargetLanguage().tag)
   val result=tts?.setLanguage(locale) ?: TextToSpeech.ERROR
   if(result==TextToSpeech.LANG_MISSING_DATA||result==TextToSpeech.LANG_NOT_SUPPORTED){
    translationStatus.text="This phone has no installed speech voice for "+selectedTargetLanguage().name+". Text translation may still work."

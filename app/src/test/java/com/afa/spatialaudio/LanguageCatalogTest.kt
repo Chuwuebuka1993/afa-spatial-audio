@@ -17,7 +17,7 @@ class LanguageCatalogTest {
         val tags = LanguageCatalog.languages.map { it.tag }.toSet()
         listOf("en", "ig", "yo", "ha", "pcm", "hi", "bn", "ta", "te",
             "mr", "gu", "kn", "ml", "pa", "ur", "pt", "af", "zu", "xh",
-            "st", "nso", "tn", "ss", "ve", "ts", "nr").forEach {
+            "st", "nso", "tn", "ss", "ve", "ts", "nr", "sfs").forEach {
             assertTrue("Missing language tag: $it", it in tags)
         }
     }

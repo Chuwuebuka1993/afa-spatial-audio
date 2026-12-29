@@ -1,6 +1,6 @@
 # AFA Spatial Audio
 
-**Native Android audio studio prototype — audio-studio foundation milestone (app version 0.3.0)**
+**Native Android audio studio prototype — multilingual work-interpreter milestone (app version 0.4.0)**
 
 AFA Spatial Audio is an on-device audio-studio project built with Kotlin, C++17 DSP and Google's Oboe low-latency audio I/O.
 

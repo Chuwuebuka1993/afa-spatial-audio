@@ -41,7 +41,8 @@ object LanguageCatalog {
         WorkLanguage("siSwati", "siSwati", "ss", setOf("South Africa"), false),
         WorkLanguage("Tshivenda", "Tshivenḓa", "ve", setOf("South Africa"), false),
         WorkLanguage("itsonga", "itsonga", "ts", setOf("South Africa"), false),
-        WorkLanguage("isiNdebele", "isiNdebele", "nr", setOf("South Africa"), false)
+        WorkLanguage("isiNdebele", "isiNdebele", "nr", setOf("South Africa"), false),
+        WorkLanguage("South African Sign Language", "SASL", "sfs", setOf("South Africa"), false)
     )
 
     fun byTag(tag: String): WorkLanguage? = languages.firstOrNull { it.tag == tag }
