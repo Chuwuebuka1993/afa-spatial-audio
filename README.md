@@ -43,15 +43,15 @@ native-tests/        Host-side C++ tests for DSP and calibration tone
 These tests can be compiled on a host with Clang or another C++17 compiler. From the repository root:
 
 ```sh
-clang++ -std=c++17 -Wall -Wextra -Werror \\
-  -Iapp/src/main/cpp \\
-  native-tests/eq_engine_test.cpp app/src/main/cpp/eq_engine.cpp \\
+clang++ -std=c++17 -Wall -Wextra -Werror \
+  -Iapp/src/main/cpp \
+  native-tests/eq_engine_test.cpp app/src/main/cpp/eq_engine.cpp \
   -o /tmp/afa_eq_test
 /tmp/afa_eq_test
 
-clang++ -std=c++17 -Wall -Wextra -Werror \\
-  -Iapp/src/main/cpp \\
-  native-tests/tone_generator_test.cpp \\
+clang++ -std=c++17 -Wall -Wextra -Werror \
+  -Iapp/src/main/cpp \
+  native-tests/tone_generator_test.cpp \
   -o /tmp/afa_tone_test
 /tmp/afa_tone_test
 ```
