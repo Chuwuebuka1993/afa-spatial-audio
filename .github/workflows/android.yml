@@ -30,6 +30,10 @@ jobs:
         run: |
           clang++ -std=c++17 -Wall -Wextra -Werror -Iapp/src/main/cpp native-tests/genre_presets_test.cpp -o /tmp/afa_genre_test
           /tmp/afa_genre_test
+      - name: Test dual playlist and repeat controller
+        run: |
+          clang++ -std=c++17 -Wall -Wextra -Werror -Iapp/src/main/cpp native-tests/playback_queue_test.cpp -o /tmp/afa_queue_test
+          /tmp/afa_queue_test
   android-apk:
     name: Build Android debug APK
     runs-on: ubuntu-latest

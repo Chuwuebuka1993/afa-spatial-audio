@@ -1,8 +1,8 @@
 # AFA Spatial Audio
 
-**Native Android audio studio prototype — v0.3.0 development milestone**
+**Native Android audio studio prototype — v0.4.0 development milestone**
 
-AFA Spatial Audio is an on-device audio-engine project built with Kotlin, C++17 DSP and Google's Oboe low-latency audio I/O.
+AFA Spatial Audio is an on-device audio-studio project built with Kotlin, C++17 DSP and Google's Oboe low-latency audio I/O.
 
 ## Implemented in source
 
@@ -12,19 +12,28 @@ AFA Spatial Audio is an on-device audio-engine project built with Kotlin, C++17 
 - Stereo-linked peak limiter with 0.92 full-scale ceiling and 80 ms release.
 - Sixteen selectable tonal profiles: Worship, Praise, Gospel, Reggae, Igbo Highlife, Afrobeat, Afrobeats, Amapiano, Afro-fusion, Hip-hop, R&B, Acoustic, Choir, Spoken word, Classical and Custom/Flat.
 - Optional illuminated edge border.
-- GitHub Actions native DSP tests and Android debug APK build.
+- Native dual-playlist queue controller (Playlist A/B), list order, repeat-one, repeat-all, previous/next and shuffle ordering. It is a tested queue/state component, not yet connected to audio-file decoding or the Android player UI.
+- GitHub Actions native DSP/queue tests and Android debug APK build.
 
 **Genre profiles are tonal EQ starting points only. They are not yet AI-generated backing arrangements or genre-aware accompaniment.**
 
+## Audio Studio product direction
+
+The planned studio combines a music player, DJ decks, beat-making workspace, multitrack arranger and recorder around a shared audio session. Detailed architecture and milestone boundaries are in [docs/AUDIO_STUDIO_ROADMAP.md](docs/AUDIO_STUDIO_ROADMAP.md).
+
 ## Verification
 
-Host-side tests cover EQ, calibration tone, limiter and genre preset data. Check the GitHub Actions tab for the current Android build status. A successful build still requires installation and physical playback testing on the target phone.
+Host-side tests cover EQ, calibration tone, limiter, genre preset data and dual-playlist queue behavior. Check the GitHub Actions tab for the current Android build status. A successful build still requires installation and physical playback testing on the target phone.
 
 ## Not yet implemented
 
-- Local music-file playback/decoding.
+- Local music-file playback/decoding and Android media-library UI.
+- Queue-to-Oboe PCM playback integration.
 - Microphone capture and vocal recording/monitoring.
 - Device-tested AEC, NS, AGC or microphone noise processing.
+- DJ dual-deck audio mixing, beat sync, cue and crossfader.
+- Beat sequencer, instrument tracks and MIDI/audio export.
+- Multitrack song arranger, editing and mixdown.
 - Stem separation (vocals, drums, bass, accompaniment).
 - Live pitch, key, tempo and chord detection.
 - AI Accompanist and instrument arrangement generation.
@@ -35,7 +44,7 @@ Host-side tests cover EQ, calibration tone, limiter and genre preset data. Check
 
 ## Online calls
 
-A normal Android app cannot universally intercept or replace the microphone inside WhatsApp, Facebook, Instagram, TikTok or Zoom. Android gives active calls priority for microphone input; privileged call-capture permissions are not available to ordinary apps. Integration paths are an AFA-hosted call room, a best-effort companion for nearby speech, a compatible external USB audio interface/mixer, or a separate desktop virtual-audio companion. See docs/ONLINE_CALL_INTEGRATION.md.
+A normal Android app cannot universally intercept or replace the microphone inside WhatsApp, Facebook, Instagram, TikTok or Zoom. Android gives active calls priority for microphone input; privileged call-capture permissions are not available to ordinary apps. Integration paths are an AFA-hosted call room, a best-effort companion for nearby speech, a compatible external USB audio interface/mixer, or a separate desktop virtual-audio companion. See [docs/ONLINE_CALL_INTEGRATION.md](docs/ONLINE_CALL_INTEGRATION.md).
 
 ## Build
 
@@ -43,13 +52,14 @@ GitHub Actions builds a debug APK with JDK 17, Gradle 8.9, Android SDK 35, NDK 2
 
 ## Host tests
 
-Run from the repository root with Clang:
-- EQ: compile native-tests/eq_engine_test.cpp with app/src/main/cpp/eq_engine.cpp.
-- Tone: compile native-tests/tone_generator_test.cpp.
-- Limiter: compile native-tests/audio_limiter_test.cpp.
-- Genre profiles: compile native-tests/genre_presets_test.cpp.
+Run from the repository root with Clang, C++17 and include path `app/src/main/cpp`:
+- EQ: `native-tests/eq_engine_test.cpp` with `app/src/main/cpp/eq_engine.cpp`.
+- Tone: `native-tests/tone_generator_test.cpp`.
+- Limiter: `native-tests/audio_limiter_test.cpp`.
+- Genre profiles: `native-tests/genre_presets_test.cpp`.
+- Dual playlists: `native-tests/playback_queue_test.cpp`.
 
-Use C++17 and include app/src/main/cpp. Each executable should print PASS.
+Each executable should print PASS.
 
 ## Audio safety
 
