@@ -60,6 +60,16 @@ AFA Spatial Audio is intended to grow from a DSP/equalizer prototype into a phon
 7. **Arranger:** multitrack timeline, non-destructive editing and offline render.
 8. **Advanced intelligence:** pitch/key/chord/tempo tracking, AI accompaniment, stem separation and multilingual tools after compute, licensing and offline/online boundaries are validated.
 
+## Multilingual work interpreter
+
+- Work-language catalogue covers Nigeria, India, Brazil and South Africa.
+- Text translation uses Google ML Kit on-device models. The user explicitly downloads a source/target model pair; after download, translation is on-device.
+- Model coverage in this adapter: English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Urdu, Portuguese and Afrikaans.
+- Catalogued but not translated by this adapter: Igbo, Yoruba, Hausa, Nigerian Pidgin, Malayalam, Punjabi, isiZulu, isiXhosa, Sesotho, Sepedi, Setswana, siSwati, Tshivenda, Xitsonga and isiNdebele.
+- Text-to-speech delegates to voices installed on Android. Device voice availability is checked at runtime.
+- Text translation is not speech recognition or live interpretation. Safety-critical work instructions require human confirmation.
+- Next milestones: speech input with privacy/online status, verified ASR for each language/dialect, maintenance/manufacturing glossary and AFA-hosted interpreted calls.
+
 ## Resource and quality constraints
 
 - Free-first; no paid API, cloud compute or subscription dependency by default.

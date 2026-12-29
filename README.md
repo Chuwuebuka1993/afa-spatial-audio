@@ -25,6 +25,15 @@ The planned studio combines a music player, DJ decks, beat-making workspace, mul
 
 Host-side tests cover EQ, calibration tone, limiter, genre preset data and dual-playlist queue behavior. Check the GitHub Actions tab for the current Android build status. A successful build still requires installation and physical playback testing on the target phone.
 
+## Multilingual worker interpreter
+
+- Work-language catalogue covers Nigeria, India, Brazil and South Africa.
+- On-device text translation is integrated through Google ML Kit; users explicitly prepare a language pair and download its model before use. Translation then runs on-device.
+- Current ML Kit text-model support in this integration: English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Urdu, Portuguese and Afrikaans.
+- Igbo, Yoruba, Hausa, Nigerian Pidgin, Malayalam, Punjabi, isiZulu, isiXhosa and the other listed South African languages are catalogued but are **not supported by this ML Kit adapter**. They need another verified model/provider before translation can be claimed.
+- Android text-to-speech uses voices installed on the phone; voice availability varies by device and language.
+- Speech recognition and live call interpretation are not implemented.
+
 ## Not yet implemented
 
 - Local music-file playback/decoding and Android media-library UI.

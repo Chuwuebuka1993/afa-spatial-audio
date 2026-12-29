@@ -9,7 +9,7 @@ class LanguageCatalogTest {
     @Test
     fun includesAllFourWorkRegions() {
         assertEquals(setOf("Nigeria", "India", "Brazil", "South Africa"),
-            LanguageCatalog.languages.map { it.region }.toSet())
+            LanguageCatalog.languages.flatMap { it.regions }.toSet())
     }
 
     @Test
