@@ -2,7 +2,9 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
  namespace="com.afa.spatialaudio";compileSdk=35
  buildFeatures { prefab=true }
- defaultConfig { applicationId="com.afa.spatialaudio";minSdk=26;targetSdk=35;versionCode=4;versionName="0.2.1";externalNativeBuild { cmake { cppFlags += "-std=c++17";arguments += "-DANDROID_STL=c++_shared" } } }
+ compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }
+ kotlinOptions { jvmTarget="17" }
+ defaultConfig { applicationId="com.afa.spatialaudio";minSdk=26;targetSdk=35;versionCode=5;versionName="0.3.0";externalNativeBuild { cmake { cppFlags += "-std=c++17";arguments += "-DANDROID_STL=c++_shared" } } }
  externalNativeBuild { cmake { path=file("src/main/cpp/CMakeLists.txt");version="3.22.1" } }
  buildTypes { release { isMinifyEnabled=false } }
 }
