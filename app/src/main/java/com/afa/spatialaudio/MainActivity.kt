@@ -21,7 +21,7 @@ import android.widget.Switch
 import android.widget.TextView
 import android.speech.tts.TextToSpeech
 import java.util.Locale
-import com.google.mlkit.nl.translate.DownloadConditions
+import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.Translator
@@ -160,7 +160,7 @@ class MainActivity:Activity(){
   root.addView(section("STUDIO ROADMAP","Local music player · vocal recording · microphone noise control · stem separation · live pitch and chord tracking · AI accompanist · multilingual interpreter."))
   root.addView(TextView(this).apply{text="This build currently provides calibration output and tonal EQ profiles. It does not yet process WhatsApp or other apps' call microphones. See the GitHub integration guide for the Android routing limits and supported alternatives.";textSize=12f;setTextColor(Color.rgb(145,164,190));setPadding(4,12,4,8)})
   scroll.addView(root);frame.addView(scroll)
-  edgeGlow=EdgeGlowView(this).apply{enabled=false;isClickable=false}
+  edgeGlow=EdgeGlowView(this).apply{glowActive=false;isClickable=false}
   frame.addView(edgeGlow,FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,FrameLayout.LayoutParams.MATCH_PARENT))
   setContentView(frame)
  }
