@@ -1,112 +1,79 @@
 # AFA Spatial Audio
 
-**Native Android audio-processing prototype — v0.2.0**
+**Native Android audio studio prototype — multilingual work-interpreter milestone (app version 0.4.0)**
 
-AFA Spatial Audio is an on-device Android audio-engine experiment. The current prototype combines a Kotlin Android interface, a C++ seven-band parametric equalizer, and an Oboe-based low-latency stereo output stream.
+AFA Spatial Audio is an on-device audio-studio project built with Kotlin, C++17 DSP and Google's Oboe low-latency audio I/O.
 
-> **Development status:** source snapshot only. An Android APK has not yet been built or tested on a physical device. The Oboe integration is present in source, but a full Gradle/NDK build and real-device playback remain unverified.
+## Implemented in source
 
-## Current implementation
+- Native Android app shell with a mobile-first dark interface.
+- Seven-band parametric EQ: 20 Hz, 40 Hz, 120 Hz, 350 Hz, 1 kHz, 4 kHz and 12 kHz; gain range ±9 dB.
+- Oboe stereo float output stream and 20 Hz calibration tone.
+- Stereo-linked peak limiter with 0.92 full-scale ceiling and 80 ms release.
+- Sixteen selectable tonal profiles: Worship, Praise, Gospel, Reggae, Igbo Highlife, Afrobeat, Afrobeats, Amapiano, Afro-fusion, Hip-hop, R&B, Acoustic, Choir, Spoken word, Classical and Custom/Flat.
+- Optional illuminated edge border.
+- Native dual-playlist queue controller (Playlist A/B), list order, repeat-one, repeat-all, previous/next and shuffle ordering. It is a tested queue/state component, not yet connected to audio-file decoding or the Android player UI.
+- GitHub Actions native DSP/queue tests and Android debug APK build.
 
-- Native Android application shell written in Kotlin.
-- C++17 seven-band parametric peaking-EQ DSP core.
-- EQ centre frequencies: 20 Hz, 40 Hz, 120 Hz, 350 Hz, 1 kHz, 4 kHz and 12 kHz.
-- Per-band gain range: -9 dB to +9 dB.
-- JNI controls for the seven EQ bands.
-- Oboe output-stream implementation requesting low-latency, shared, float, stereo output at 48 kHz; the implementation uses the actual opened stream sample rate.
-- Low-level 20 Hz calibration tone generated in the Oboe callback and processed through separate left/right EQ instances.
-- The Android UI can start and stop the calibration tone and adjust the seven EQ bands.
+**Genre profiles are tonal EQ starting points only. They are not yet AI-generated backing arrangements or genre-aware accompaniment.**
 
-## What is not implemented or verified
+## Audio Studio product direction
 
-- Local music-file decoding/playback.
-- System-wide equalization of audio from other Android apps. Android does not generally permit an ordinary app to intercept and rewrite every other app's audio.
-- Automatic wired/Bluetooth device selection or device-specific tuning.
-- HRTF/binaural spatial rendering, head tracking or room correction.
-- Physical 5.1/7.1 home-theatre output, HDMI/USB multichannel routing or bass management.
-- APK build, installation or playback on a physical Android device.
-- Full Gradle integration against the actual Android SDK, NDK and Oboe AAR. The native Oboe source was previously syntax-checked against a temporary API stub, which is not equivalent to a real Android build.
+The planned studio combines a music player, DJ decks, beat-making workspace, multitrack arranger and recorder around a shared audio session. Detailed architecture and milestone boundaries are in [docs/AUDIO_STUDIO_ROADMAP.md](docs/AUDIO_STUDIO_ROADMAP.md).
 
-Bluetooth stereo output does not, by itself, provide independent 5.1/7.1 speaker channels. Output capabilities must be queried and tested on the actual device and receiver.
+## Verification
 
-## Project structure
+Host-side tests cover EQ, calibration tone, limiter, genre preset data and dual-playlist queue behavior. Check the GitHub Actions tab for the current Android build status. A successful build still requires installation and physical playback testing on the target phone.
 
-```text
-app/                 Android application and native C++ engine
-  src/main/java/     Kotlin UI and JNI declarations
-  src/main/cpp/      Oboe output engine and EQ DSP
-native-tests/        Host-side C++ tests for DSP and calibration tone
-```
+## Multilingual worker interpreter
 
-## Host-side native tests
+- Work-language catalogue covers Nigeria, India, Brazil and South Africa.
+- On-device text translation is integrated through Google ML Kit; users explicitly prepare a language pair and download its model before use. Translation then runs on-device.
+- Current ML Kit text-model support in this integration: English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Urdu, Portuguese and Afrikaans.
+- Igbo, Yoruba, Hausa, Nigerian Pidgin, Malayalam, Punjabi, isiZulu, isiXhosa and the other listed South African languages are catalogued but are **not supported by this ML Kit adapter**. They need another verified model/provider before translation can be claimed.
+- Android text-to-speech uses voices installed on the phone; voice availability varies by device and language.
+- Speech recognition and live call interpretation are not implemented.
 
-These tests can be compiled on a host with Clang or another C++17 compiler. From the repository root:
+## Not yet implemented
 
-```sh
-clang++ -std=c++17 -Wall -Wextra -Werror \
-  -Iapp/src/main/cpp \
-  native-tests/eq_engine_test.cpp app/src/main/cpp/eq_engine.cpp \
-  -o /tmp/afa_eq_test
-/tmp/afa_eq_test
+- Local music-file playback/decoding and Android media-library UI.
+- Queue-to-Oboe PCM playback integration.
+- Microphone capture and vocal recording/monitoring.
+- Device-tested AEC, NS, AGC or microphone noise processing.
+- DJ dual-deck audio mixing, beat sync, cue and crossfader.
+- Beat sequencer, instrument tracks and MIDI/audio export.
+- Multitrack song arranger, editing and mixdown.
+- Stem separation (vocals, drums, bass, accompaniment).
+- Live pitch, key, tempo and chord detection.
+- AI Accompanist and instrument arrangement generation.
+- Live multilingual transcription, interpretation and speech translation.
+- AFA-owned video/audio calls.
+- Third-party app virtual microphone injection.
+- HRTF spatial rendering, head tracking or verified multichannel output.
 
-clang++ -std=c++17 -Wall -Wextra -Werror \
-  -Iapp/src/main/cpp \
-  native-tests/tone_generator_test.cpp \
-  -o /tmp/afa_tone_test
-/tmp/afa_tone_test
-```
+## Online calls
 
-The tests validate DSP math and calibration-tone generation. They do **not** validate Android audio routing, Oboe runtime behavior, the physical audio output or the APK.
+A normal Android app cannot universally intercept or replace the microphone inside WhatsApp, Facebook, Instagram, TikTok or Zoom. Android gives active calls priority for microphone input; privileged call-capture permissions are not available to ordinary apps. Integration paths are an AFA-hosted call room, a best-effort companion for nearby speech, a compatible external USB audio interface/mixer, or a separate desktop virtual-audio companion. See [docs/ONLINE_CALL_INTEGRATION.md](docs/ONLINE_CALL_INTEGRATION.md).
 
-## Android build prerequisites
+## Build
 
-The Android project is configured for:
+GitHub Actions builds a debug APK with JDK 17, Gradle 8.9, Android SDK 35, NDK 27.0.12077973, CMake 3.22.1 and Oboe 1.11.2. When the Android build succeeds, download the afa-spatial-audio-debug-apk artifact from the Actions run. It is a debug APK, not a Play Store release.
 
-- Android Gradle Plugin 8.7.3
-- Kotlin Gradle Plugin 2.0.21
-- JDK 17
-- Android SDK Platform 35
-- Android NDK and CMake 3.22.1
-- Google Oboe dependency `com.google.oboe:oboe:1.11.2`
+## Host tests
 
-The Gradle build uses Prefab to consume Oboe and links `oboe::oboe` from CMake. A compatible Gradle 8.9 wrapper should be generated or supplied before building if no wrapper is present.
+Run from the repository root with Clang, C++17 and include path `app/src/main/cpp`:
+- EQ: `native-tests/eq_engine_test.cpp` with `app/src/main/cpp/eq_engine.cpp`.
+- Tone: `native-tests/tone_generator_test.cpp`.
+- Limiter: `native-tests/audio_limiter_test.cpp`.
+- Genre profiles: `native-tests/genre_presets_test.cpp`.
+- Dual playlists: `native-tests/playback_queue_test.cpp`.
 
-From the project root, in an environment with the required Android toolchain:
+Each executable should print PASS.
 
-```sh
-gradle wrapper --gradle-version 8.9
-./gradlew :app:assembleDebug
-```
+## Audio safety
 
-The expected debug APK path is:
+Use low volume for calibration. The limiter protects against digital peaks; it is not a hearing-safety guarantee and cannot prevent excessive sound pressure or speaker distortion. Real-time callbacks must not block, allocate, log or perform file/network I/O.
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
+## Licence
 
-No APK is included in this repository because a verified Android build has not yet been produced.
-
-## Audio safety and engineering notes
-
-- Start with a low device volume. The 20 Hz tone may be inaudible on many earbuds and speakers.
-- Avoid large low-frequency boosts: they can consume amplifier and transducer excursion/headroom without producing useful audible bass.
-- The ±9 dB EQ limit is not a hearing-safety guarantee.
-- Real-time audio callbacks should not block, allocate, log or perform file/network I/O.
-- Keep audio processing on-device; do not add network calls to the audio callback.
-
-## Roadmap
-
-1. Validate the Oboe integration with a real Android SDK/NDK build and physical-device playback.
-2. Add local audio-file playback and route decoded PCM through the DSP.
-3. Add output-device discovery and explicit wired/Bluetooth/USB route state.
-4. Add a limiter, persistent EQ presets and calibration controls.
-5. Investigate binaural spatial processing and optional head tracking.
-6. Add multichannel output and room correction only where hardware capabilities are verified.
-
-## Contributing
-
-Bug reports and pull requests are welcome. Please include device model, Android version, output route, reproduction steps and build logs. Do not commit signing keys, passwords, API tokens, `local.properties`, or generated build directories.
-
-## Licensing
-
-No open-source licence has been selected yet. Until a licence is added, public visibility of this repository does not grant general permission to reuse, redistribute or publish modified copies of the code. The owner should choose and add an explicit licence before inviting external reuse.
+No open-source licence has been selected. Public repository visibility does not itself grant reuse or redistribution rights.
