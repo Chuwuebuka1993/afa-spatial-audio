@@ -8,7 +8,7 @@ using afa::audio::PlaylistId;
 using afa::audio::RepeatMode;
 
 #define CHECK(condition) do { if (!(condition)) { \
-  std::cerr << "FAIL: " #condition " at line " << __LINE__ << '\\n'; \
+  std::cerr << "FAIL: " #condition " at line " << __LINE__ << '\n'; \
   return EXIT_FAILURE; } } while (false)
 
 int main() {
@@ -19,7 +19,7 @@ int main() {
 
   CHECK(queue.advance() && *queue.currentTrack() == "a2");
   CHECK(queue.advance() && *queue.currentTrack() == "a3");
-  CHECK(!queue.advance());  // list order, no repeat
+  CHECK(!queue.advance());
 
   queue.setRepeatMode(RepeatMode::One);
   CHECK(queue.advance() && *queue.currentTrack() == "a3");
@@ -47,6 +47,6 @@ int main() {
   CHECK(queue.currentTrack() == nullptr);
   CHECK(!queue.advance());
 
-  std::cout << "PASS: dual playlists, list order, repeat-one, repeat-all, previous/next, shuffle order and empty queues\\n";
+  std::cout << "PASS: dual playlists, list order, repeat-one, repeat-all, previous/next, shuffle order and empty queues\n";
   return EXIT_SUCCESS;
 }
