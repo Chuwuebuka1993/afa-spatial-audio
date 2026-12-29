@@ -8,7 +8,7 @@ AFA Spatial Audio is an on-device audio-studio project built with Kotlin, C++17 
 
 - Native Android app shell with a mobile-first dark interface.
 - Seven-band parametric EQ: 20 Hz, 40 Hz, 120 Hz, 350 Hz, 1 kHz, 4 kHz and 12 kHz; gain range ±9 dB.
-- Oboe stereo float output stream and 20 Hz calibration tone.
+- Oboe stereo float output stream and 440 Hz audible-range calibration tone.
 - Stereo-linked peak limiter with 0.92 full-scale ceiling and 80 ms release.
 - Sixteen selectable tonal profiles: Worship, Praise, Gospel, Reggae, Igbo Highlife, Afrobeat, Afrobeats, Amapiano, Afro-fusion, Hip-hop, R&B, Acoustic, Choir, Spoken word, Classical and Custom/Flat.
 - Optional illuminated edge border.
